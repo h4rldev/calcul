@@ -1,0 +1,16 @@
+## Artifacts
+#
+.direnv
+.cache
+.shell-docs
+
+## Build artifacts
+#
+bin
+out
+
+compile_commands.json
+
+## Deps
+#
+include/third-party/
