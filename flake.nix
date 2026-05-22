@@ -29,6 +29,8 @@
           htils_doc
 
           sdl3
+          sdl3-ttf
+          sdl3-image
         ];
 
         packages = with pkgs; [

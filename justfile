@@ -13,7 +13,7 @@ bin := 'bin'
 ##
 
 include_flags := '-I' + include
-link_flags := '-lhtils -lSDL3'
+link_flags := '-lhtils -lSDL3 -lSDL3_ttf -lSDL3_image'
 
 ## Shared flags
 shared_flags_debug := '-ggdb -g -Og -fsanitize=address,undefined,leak -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-optimize-sibling-calls -fsanitize-address-use-after-scope -fno-common -std=gnu11'
@@ -104,16 +104,18 @@ compile target="debug" force="dont_force" threads=num_cpus():
       fi
 
       if [[ {{ force }} == "force" || {{ force }} == "true" ]]; then
-          WILL_COMPILE=true
-          echo -e "Compile: Forcing"
-          return
+        WILL_COMPILE=true; echo -e "Compile: Forcing"; return
       fi
 
       for file in {{ src }}/**/*.c; do
         local current_out_file="$(basename "${file%.c}")-{{ target }}.o"
 
-        ! [[ -f {{ out }}/${current_out_file} ]] || WILL_COMPILE=true; return
-        ! [[ $file -nt {{ out }}/${current_out_file} ]] || WILL_COMPILE=true; return
+        if ! [[ -f {{ out }}/${current_out_file} ]]; then
+          WILL_COMPILE=true; return
+        fi
+        if [[ $file -nt {{ out }}/${current_out_file} ]]; then
+          WILL_COMPILE=true; return
+        fi
       done
     }
 
